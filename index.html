@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WasteVision — AI Waste Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="nav">
+  <div class="brand"><span class="brand-mark">♻</span> WasteVision</div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#categories">Categories</a>
+    <a href="#demo">Try it</a>
+    <a href="#team">Team</a>
+  </nav>
+  <a href="#demo" class="nav-btn">Classify Waste</a>
+</div>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">AI-POWERED WASTE SORTING</span>
+    <h1>Sort waste <span>smarter</span>, not harder.</h1>
+    <p class="lead">Upload a photo of any item and our Teachable Machine model instantly tells you whether it's Biodegradable, Recyclable, Non-Recyclable, or Hazardous — right in your browser.</p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn primary">Upload an Image</a>
+      <a href="#how" class="btn secondary">See how it works</a>
+    </div>
+    <div class="mini-stats">
+      <div><strong>4</strong><span>Waste categories</span></div>
+      <div><strong>224px</strong><span>Model input size</span></div>
+      <div><strong>&lt;1s</strong><span>Prediction time</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="scan-grid"></div>
+    <span class="scan-label" id="heroStatus">LIVE MODEL</span>
+    <div class="scan-ring"></div>
+    <div class="scan-waste">♻</div>
+    <div class="prediction-card">
+      <span>TOP PREDICTION</span>
+      <strong>Upload an image to begin</strong>
+      <small>Results will appear here in real time</small>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-head">
+    <span class="eyebrow">HOW IT WORKS</span>
+    <h2>From photo to prediction in four steps</h2>
+    <p>WasteVision runs entirely in your browser using a Teachable Machine image model — nothing is uploaded to a server.</p>
+  </div>
+  <div class="steps">
+    <article><span>STEP 01</span><h3>Model loads</h3><p>The trained waste classification model loads automatically when the page opens.</p></article>
+    <article><span>STEP 02</span><h3>Upload a photo</h3><p>Choose any image of an item from your device.</p></article>
+    <article><span>STEP 03</span><h3>AI analyzes it</h3><p>The model scores the image against every waste category.</p></article>
+    <article><span>STEP 04</span><h3>Get your answer</h3><p>See the top prediction plus a full confidence breakdown.</p></article>
+  </div>
+  <div class="two-col">
+    <div>
+      <h2 style="font:600 2rem 'Space Grotesk';margin:0 0 14px">Why it matters</h2>
+      <p>Incorrect sorting is one of the biggest reasons recyclable material ends up in landfill. A quick, accurate check before you throw something away helps keep recycling streams clean and hazardous waste out of general bins.</p>
+    </div>
+    <div class="problem-card">
+      <span class="icon">⚠</span>
+      <h3>Sorting mistakes add up</h3>
+      <p>Everyday confusion about what's recyclable, biodegradable, or hazardous leads to contaminated waste streams — WasteVision gives you an instant, consistent answer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section light" id="categories">
+  <div class="section-head">
+    <span class="eyebrow">WASTE CATEGORIES</span>
+    <h2>What WasteVision can identify</h2>
+    <p>Every uploaded image is classified into one of four categories.</p>
+  </div>
+  <div class="category-grid">
+    <div class="category bio"><b>ORGANIC</b><h3>Biodegradable</h3><p>Food scraps, garden waste, and other compostable material.</p></div>
+    <div class="category recycle"><b>RECOVERABLE</b><h3>Recyclable</h3><p>Paper, glass, metal, and plastics that can be reprocessed.</p></div>
+    <div class="category non"><b>LANDFILL</b><h3>Non-Recyclable</h3><p>Items that can't be composted or recycled through standard streams.</p></div>
+    <div class="category hazard"><b>CAUTION</b><h3>Hazardous</h3><p>Batteries, chemicals, and other items needing special disposal.</p></div>
+  </div>
+</section>
+
+<section class="section demo-section" id="demo">
+  <div class="section-head">
+    <span class="eyebrow">TRY IT NOW</span>
+    <h2>Upload an image to classify it</h2>
+    <p>The model loads automatically. If it doesn't connect, load the model files manually below.</p>
+  </div>
+
+  <div class="model-loader">
+    <div>
+      <h3>Model status</h3>
+      <p class="muted" id="modelMessage">Loading waste classification model…</p>
+    </div>
+    <div class="loader-actions">
+      <button class="btn ghost" id="loadFilesBtn">Load model files</button>
+      <input type="file" id="modelFiles" class="hidden" multiple accept=".json,.bin" />
+      <button class="btn ghost" id="loadUrlBtn">Use model URL</button>
+    </div>
+    <div class="url-box hidden" id="urlBox">
+      <input type="text" id="modelUrl" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXX/" />
+      <button class="btn primary" id="connectUrl">Connect</button>
+    </div>
+  </div>
+
+  <div class="demo-grid">
+    <div class="camera-panel">
+      <div class="panel-top"><span>INPUT</span><span id="inputStatus">CONNECTING</span></div>
+      <div class="camera-box" id="cameraBox">
+        <div class="camera-placeholder">
+          <div class="camera-icon">🖼</div>
+          <p>No image yet</p>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <label class="btn primary file-btn" for="imageInput">Upload Image</label>
+        <input type="file" id="imageInput" class="hidden" accept="image/*" />
+        <button class="btn secondary" id="startCamera">Start Camera</button>
+        <button class="btn ghost" id="stopCamera">Stop Camera</button>
+      </div>
+      <p class="privacy-note">Images are processed locally in your browser and never uploaded anywhere.</p>
+    </div>
+
+    <div class="results-panel">
+      <div class="panel-top"><span>RESULTS</span><span id="predictionStatus">IDLE</span></div>
+      <div class="top-prediction">
+        <small>TOP PREDICTION</small>
+        <strong id="topLabel">—</strong>
+        <div class="confidence-line"><span>Confidence</span><span id="topConfidence">0%</span></div>
+      </div>
+      <div class="predictions" id="predictions"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section results-section">
+  <span class="eyebrow">MODEL SNAPSHOT</span>
+  <h2>Trained on four waste categories</h2>
+  <div class="metrics">
+    <div><strong>4</strong><span>Classes</span></div>
+    <div><strong>224×224</strong><span>Input resolution</span></div>
+    <div><strong>TF.js</strong><span>Runtime</span></div>
+    <div><strong>0.8.4</strong><span>Teachable Machine build</span></div>
+  </div>
+  <p class="footnote">Model exported from Google Teachable Machine · runs fully client-side via TensorFlow.js</p>
+</section>
+
+<section class="section" id="team">
+  <div class="section-head">
+    <span class="eyebrow">THE TEAM</span>
+    <h2>Who built WasteVision</h2>
+    <p>The people behind the model and the site.</p>
+  </div>
+  <div class="team-grid">
+    <div class="person">
+      <div class="avatar">HG</div>
+      <span class="role">CO-CREATOR</span>
+      <h3>Hiten Gianchandani</h3>
+    </div>
+    <div class="person">
+      <div class="avatar">AN</div>
+      <span class="role">CO-CREATOR</span>
+      <h3>Ashutosh Nirwal</h3>
+    </div>
+    <div class="person">
+      <div class="avatar">PN</div>
+      <span class="role">CO-CREATOR</span>
+      <h3>Paarth Nawani</h3>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div>
+    <span class="eyebrow">GET STARTED</span>
+    <h2>Not sure how to sort something? Upload a photo and find out.</h2>
+  </div>
+  <a href="#demo" class="btn white">Classify an Image</a>
+</div>
+
+<footer>
+  <span>© 2026 WasteVision</span>
+  <span>Powered by Teachable Machine &amp; TensorFlow.js</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
